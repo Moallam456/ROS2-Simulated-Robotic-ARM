@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: cpkg
+    relative_path: urdf/new_arm.urdf
+  srdf:
+    relative_path: config/new_arm.srdf
+  package_settings:
+    author_name: sara
+    author_email: sara@todo.todo
+    generated_timestamp: 1766908418

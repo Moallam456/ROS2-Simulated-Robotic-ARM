@@ -1,0 +1,23 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="empty_world">
+    <physics type="ode"/>
+    <scene/>
+  </world>
+</sdf>
+<include>
+  <uri>model://CANHTAY_ROBOT_SLDASM</uri>
+</include>
+<plugin filename="libgz_ros2_control-system.so"
+        name="gz_ros2_control::GazeboSystem">
+</plugin>
+<model name="CANHTAY_ROBOT_SLDASM">
+  <include>
+    <uri>model://CANHTAY_ROBOT_SLDASM</uri>
+  </include>
+
+  <plugin filename="libgz_ros2_control-system.so"
+          name="gz_ros2_control::GazeboSystem">
+  </plugin>
+</model>
+

@@ -1,0 +1,677 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot
+  name="new_arm">
+    <link name="world"/>
+    <link
+      name="base_link">
+        <inertial>
+            <origin
+              xyz="0.00010709 4.7609E-05 0.022304"
+              rpy="0 0 0" />
+            <mass
+              value="0.097958" />
+            <inertia
+              ixx="0.00013218"
+              ixy="-3.6603E-06"
+              ixz="3.6481E-06"
+              iyy="0.00013879"
+              iyz="1.6215E-06"
+              izz="0.00021214" />
+        </inertial>
+        <visual>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/base_link.STL" />
+            </geometry>
+            <material
+              name="">
+                <color
+                  rgba="1 1 1 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/base_link.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <joint name="base_joint" type="fixed">
+        <parent link="world"/>
+        <child link="base_link"/>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+    </joint>
+    <link
+      name="Waist">
+        <inertial>
+            <origin
+              xyz="0.0013599 -0.0064372 0.016539"
+              rpy="0 0 0" />
+            <mass
+              value="0.069399" />
+            <inertia
+              ixx="4.8613E-05"
+              ixy="-5.4038E-06"
+              ixz="3.6742E-06"
+              iyy="5.6604E-05"
+              iyz="7.4122E-06"
+              izz="5.577E-05" />
+        </inertial>
+        <visual>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Waist.STL" />
+            </geometry>
+            <material
+              name="">
+                <color
+                  rgba="1 1 1 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Waist.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <joint
+      name="joint_1"
+      type="revolute">
+        <origin
+          xyz="0 0 0.05675"
+          rpy="0 0 0" />
+        <parent
+          link="base_link" />
+        <child
+          link="Waist" />
+        <axis
+          xyz="0 0 1" />
+        <limit
+          lower="-3.14"
+          upper="3.142"
+          effort="300.0"
+          velocity="6.54" />
+    </joint>
+    <link
+      name="Link1">
+        <inertial>
+            <origin
+              xyz="0.0001299 -0.058589 0.0047691"
+              rpy="0 0 0" />
+            <mass
+              value="0.065684" />
+            <inertia
+              ixx="0.00010918"
+              ixy="-4.0983E-10"
+              ixz="-2.1891E-10"
+              iyy="9.2923E-06"
+              iyz="-2.4519E-07"
+              izz="0.00011408" />
+        </inertial>
+        <visual>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Link1.STL" />
+            </geometry>
+            <material
+              name="">
+                <color
+                  rgba="1 1 1 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Link1.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <joint
+      name="joint_2"
+      type="revolute">
+        <origin
+          xyz="-0.013206 -0.0045568 0.039526"
+          rpy="1.9891 -1.5708 0" />
+        <parent
+          link="Waist" />
+        <child
+          link="Link1" />
+        <axis
+          xyz="0 0 1" />
+        <limit
+          lower="-1.57"
+          upper="3.142"
+          effort="500.0"
+          velocity="6.54" />
+    </joint>
+    <link
+      name="Link2">
+        <inertial>
+            <origin
+              xyz="2.7817E-05 -0.039285 -0.013609"
+              rpy="0 0 0" />
+            <mass
+              value="0.051273" />
+            <inertia
+              ixx="5.5693E-05"
+              ixy="7.1005E-08"
+              ixz="4.9839E-11"
+              iyy="9.4724E-06"
+              iyz="-2.9334E-07"
+              izz="5.9312E-05" />
+        </inertial>
+        <visual>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Link2.STL" />
+            </geometry>
+            <material
+              name="">
+                <color
+                  rgba="1 1 1 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Link2.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <joint
+      name="joint_3"
+      type="revolute">
+        <origin
+          xyz="0 -0.12 0"
+          rpy="0 0 0" />
+        <parent
+          link="Link1" />
+        <child
+          link="Link2" />
+        <axis
+          xyz="0 0 -1" />
+        <limit
+          lower="-3.14"
+          upper="3.14"
+          effort="300.0"
+          velocity="6.54" />
+    </joint>
+    <link
+      name="Wrist">
+        <inertial>
+            <origin
+              xyz="0.005046 0.0052646 0.015341"
+              rpy="0 0 0" />
+            <mass
+              value="0.016829" />
+            <inertia
+              ixx="3.9905E-06"
+              ixy="4.0695E-09"
+              ixz="1.1772E-08"
+              iyy="5.1228E-06"
+              iyz="-5.873E-07"
+              izz="2.6647E-06" />
+        </inertial>
+        <visual>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Wrist.STL" />
+            </geometry>
+            <material
+              name="">
+                <color
+                  rgba="1 1 1 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Wrist.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <joint
+      name="joint_4"
+      type="revolute">
+        <origin
+          xyz="-0.0053 -0.09506 -0.0137"
+          rpy="1.5708 0 0" />
+        <parent
+          link="Link2" />
+        <child
+          link="Wrist" />
+        <axis
+          xyz="0 0 1" />
+        <limit
+          lower="-1.571"
+          upper="1.571"
+          effort="100.0"
+          velocity="10.47" />
+    </joint>
+    <link
+      name="Gripper_Base">
+        <inertial>
+            <origin
+              xyz="0.02766 0.0067727 0.001874"
+              rpy="0 0 0" />
+            <mass
+              value="0.021586" />
+            <inertia
+              ixx="5.654E-06"
+              ixy="-1.6531E-06"
+              ixz="-1.1701E-07"
+              iyy="1.3041E-05"
+              iyz="-3.136E-08"
+              izz="9.3277E-06" />
+        </inertial>
+        <visual>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Gripper_Base.STL" />
+            </geometry>
+            <material
+              name="">
+                <color
+                  rgba="1 1 1 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Gripper_Base.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <joint
+      name="joint_5"
+      type="revolute">
+        <origin
+          xyz="0.005 0.01835 0.0255"
+          rpy="1.5708 -1.5708 0" />
+        <parent
+          link="Wrist" />
+        <child
+          link="Gripper_Base" />
+        <axis
+          xyz="0 0 1" />
+        <limit
+          lower="-1.571"
+          upper="1.571"
+          effort="100.0"
+          velocity="10.47" />
+    </joint>
+    <link
+      name="Gear1">
+        <inertial>
+            <origin
+              xyz="0.044844 -0.054586 0"
+              rpy="0 0 0" />
+            <mass
+              value="0.0026334" />
+            <inertia
+              ixx="3.2957E-07"
+              ixy="-1.0548E-07"
+              ixz="1.3958E-23"
+              iyy="1.3831E-07"
+              iyz="1.3004E-23"
+              izz="4.6085E-07" />
+        </inertial>
+        <visual>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Gear1.STL" />
+            </geometry>
+            <material
+              name="">
+                <color
+                  rgba="1 1 1 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Gear1.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <joint
+      name="joint_6"
+      type="revolute">
+        <origin
+          xyz="0.06517 0.01785 0.038999"
+          rpy="1.5708 0.41826 3.1416" />
+        <parent
+          link="Gripper_Base" />
+        <child
+          link="Gear1" />
+        <axis
+          xyz="0 0 1" />
+        <limit
+          lower="-1.0"
+          upper="1.0"
+          effort="50.0"
+          velocity="10.47" />
+    </joint>
+    <link
+      name="Finger1">
+        <inertial>
+            <origin
+              xyz="-0.026844 -0.004777 -0.00625"
+              rpy="0 0 0" />
+            <mass
+              value="0.0055054" />
+            <inertia
+              ixx="1.9436E-07"
+              ixy="-3.9496E-07"
+              ixz="6.767E-12"
+              iyy="1.6201E-06"
+              iyz="-1.2615E-11"
+              izz="1.7482E-06" />
+        </inertial>
+        <visual>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Finger1.STL" />
+            </geometry>
+            <material
+              name="">
+                <color
+                  rgba="1 1 1 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Finger1.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <joint
+      name="joint_10"
+      type="revolute">
+        <origin
+          xyz="0.034475 -0.07756 0"
+          rpy="0 0 0" />
+        <parent
+          link="Gear1" />
+        <child
+          link="Finger1" />
+        <axis
+          xyz="0 0 -1" />
+        <limit
+          lower="-0.5"
+          upper="1.57"
+          effort="50.0"
+          velocity="10.47" />
+    </joint>
+    <link
+      name="Gear2">
+        <inertial>
+            <origin
+              xyz="-0.0054886 0.0010148 -1.3878E-17"
+              rpy="0 0 0" />
+            <mass
+              value="0.0026334" />
+            <inertia
+              ixx="1.1925E-07"
+              ixy="8.4367E-08"
+              ixz="1.3126E-22"
+              iyy="3.4863E-07"
+              iyz="-3.6516E-23"
+              izz="4.6085E-07" />
+        </inertial>
+        <visual>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Gear2.STL" />
+            </geometry>
+            <material
+              name="">
+                <color
+                  rgba="1 1 1 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Gear2.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <joint
+      name="joint_7"
+      type="revolute">
+        <origin
+          xyz="0.038 0.01785 0.0246"
+          rpy="1.5708 0.41826 3.1416" />
+        <parent
+          link="Gripper_Base" />
+        <child
+          link="Gear2" />
+        <axis
+          xyz="0 0 1" />
+        <limit
+          lower="0.0"
+          upper="3.14159"
+          effort="50.0"
+          velocity="10.47" />
+    </joint>
+    <link
+      name="Finger2">
+        <inertial>
+            <origin
+              xyz="-0.021533 -0.016726 -0.00625"
+              rpy="0 0 0" />
+            <mass
+              value="0.0055054" />
+            <inertia
+              ixx="5.8711E-07"
+              ixy="-7.4947E-07"
+              ixz="4.8567E-12"
+              iyy="1.2274E-06"
+              iyz="-1.3484E-11"
+              izz="1.7482E-06" />
+        </inertial>
+        <visual>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Finger2.STL" />
+            </geometry>
+            <material
+              name="">
+                <color
+                  rgba="1 1 1 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+            <geometry>
+                <mesh
+                  filename="file:///home/sara/IndustrialRoboticsWS/src/cpkg/meshes/Finger2.STL" />
+            </geometry>
+        </collision>
+    </link>
+    <joint
+      name="joint_11"
+      type="revolute">
+        <origin
+          xyz="-0.02949 0.0087114 0"
+          rpy="0 0 0" />
+        <parent
+          link="Gear2" />
+        <child
+          link="Finger2" />
+        <axis
+          xyz="0 0 1" />
+        <limit
+          lower="-0.5"
+          upper="1.57"
+          effort="50.0"
+          velocity="10.47" />
+    </joint>
+    
+   <!--
+    <ros2_control name="RobotSystem" type="system">
+        <hardware>
+            <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        </hardware>
+
+        <joint name="joint_1">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+
+        <joint name="joint_2">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+
+        <joint name="joint_3">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+
+        <joint name="joint_4">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+
+        <joint name="joint_5">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+
+        <joint name="joint_6">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+
+        <joint name="joint_7">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+
+        <joint name="joint_10">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+
+        <joint name="joint_11">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+
+    </ros2_control>
+    
+    <gazebo>
+        <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+            <parameters>/home/sara/IndustrialRoboticsWS/install/cpkg/share/cpkg/config/joint_controller.yaml</parameters>
+        </plugin>
+    </gazebo>
+    -->
+</robot>

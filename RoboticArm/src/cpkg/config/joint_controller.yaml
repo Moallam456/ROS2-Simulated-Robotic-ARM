@@ -1,0 +1,67 @@
+controller_manager:
+  ros__parameters:
+    # Recommended update rate for control loop
+    update_rate: 100 # Hz
+
+    # Controller Spawner Definitions (MUST be under controller_manager: ros__parameters:)
+    arm_group_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    
+    hand_group_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+# Separate the node parameters clearly
+
+# --- ARM GROUP CONTROLLER PARAMETERS ---
+arm_group_controller:
+  ros__parameters:
+    # All main arm joints (J1-J5)
+    joints:
+      - joint_1
+      - joint_2
+      - joint_3
+      - joint_4
+      - joint_5
+
+    # Note: interface_name is usually not needed here if command_interfaces is present.
+    # command_interfaces and state_interfaces MUST be defined
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+
+    # Trajectory control settings (These must be nested under ros__parameters)
+    allow_nonzero_velocity_at_trajectory_end: true
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+    open_loop_control: true
+
+
+
+# --- HAND GROUP CONTROLLER PARAMETERS ---
+hand_group_controller:
+  ros__parameters:
+    # All end-effector/gripper joints
+    joints:
+      - joint_6
+      - joint_10
+      - joint_7
+      - joint_11
+     
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+
+    # Trajectory control settings
+    allow_nonzero_velocity_at_trajectory_end: true
+
+    # PID gains (This is for the 'position' interface typically)
+    gains:
+      joint_6: {p: 500.0, i: 10.0, d: 10.0}
+      joint_7: {p: 500.0, i: 10.0, d: 10.0}
